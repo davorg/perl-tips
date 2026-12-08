@@ -1,9 +1,10 @@
 # Topic catalogue review
 
-Reviewed on 2026-10-18 against the official Perl release notes and versioned
-documentation. `data/topics.json` is the active queue, not publication history.
-The queue has 65 topics; the seven launch topics are already covered, leaving
-58. Keep the existing IDs when changing the ordering or improving the notes.
+Reviewed on 2026-10-18, then replenished on 2026-12-08 against the official Perl
+release notes and versioned documentation. `data/topics.json` is the active
+queue, not publication history. The catalogue has 88 topics; as of 8 December,
+58 are covered and 30 remain. Keep the existing IDs when changing the ordering
+or improving the notes.
 
 ## Runtime and release metadata
 
@@ -12,7 +13,11 @@ Each entry records `introduced`, `stable_since`, `perl_version`, `status`,
 means the first production release containing the capability, which may have
 been experimental then. Stability is a separate milestone. For the builtin
 topics, the capability is specifically the builtin function, rather than older
-equivalents from modules such as Scalar::Util or POSIX.
+equivalents from modules such as Scalar::Util or POSIX. For `autodie` and
+`parent`, introduction means inclusion in the Perl core distribution in 5.10.1;
+both modules were available from CPAN earlier. Other topics about improvements
+to existing facilities identify the specific new behaviour, not the age of the
+whole facility.
 
 Existing topics and older additions use the `perl:5.36` example runner. Newer
 additions use `perl:5.44`. The generator itself still runs on Perl 5.36+. A
@@ -58,6 +63,47 @@ for the Sidetic block. Builtin status was checked against the
 [5.44 builtin documentation](https://perldoc.perl.org/5.44.0/builtin), not inferred
 from the module's overall stability: individual functions can remain experimental.
 
+## December 2026 replenishment
+
+The second pass covered the 5.10–5.36 release notes, including the 5.10.1
+maintenance release's new core modules. The 23 additions are appended after
+the seven remaining October catalogue topics, preserving their order and all
+publication history. Every addition uses the existing 5.36 example runner.
+
+| Topic | Introduced | Reviewed source and constraints |
+| --- | --- | --- |
+| Automatic error handling with `autodie` | 5.10.1 (core) | [5.10.1 delta](https://perldoc.perl.org/5.36.0/perl5101delta), [autodie](https://perldoc.perl.org/5.36.0/autodie). Explicit supported operations, scalar-backed handles. |
+| Inheritance with `parent` | 5.10.1 (core) | [5.10.1 delta](https://perldoc.perl.org/5.36.0/perl5101delta), [parent](https://perldoc.perl.org/5.36.0/parent). Use `-norequire` for packages defined in the example. |
+| Branch reset capture groups | 5.10 | The [regex reference](https://perldoc.perl.org/5.36.0/perlre#(?\|pattern)) explicitly dates this feature; the [5.10 delta](https://perldoc.perl.org/5.36.0/perl5100delta) surveys the broader regex changes without naming it separately. |
+| Lexically disabling overloading | 5.10.1 | [5.10.1 delta](https://perldoc.perl.org/5.36.0/perl5101delta), [overloading](https://perldoc.perl.org/5.36.0/overloading). Compare results without printing reference addresses. |
+| Skipping regions in regex searches | 5.10; stable 5.20 | [5.10 delta](https://perldoc.perl.org/5.36.0/perl5100delta), [accepted features](https://perldoc.perl.org/5.36.0/perlexperiment), [verbs](https://perldoc.perl.org/5.36.0/perlre#Special-Backtracking-Control-Verbs). `(*SKIP)(*FAIL)` can exclude simple quoted spans; not a general parser. |
+| Preserved match context | 5.10 | [5.10 delta](https://perldoc.perl.org/5.36.0/perl5100delta), [perlvar](https://perldoc.perl.org/5.36.0/perlvar). `/p` is ignored from 5.20; do not repeat obsolete global copying-penalty claims. |
+| Role checks with `DOES` | 5.10 | [5.10 delta](https://perldoc.perl.org/5.36.0/perl5100delta), [perlobj](https://perldoc.perl.org/5.36.0/perlobj). A role convention that a class may override, rather than automatic interface checking. |
+| Regex conversion for objects | 5.12 | [5.12 delta](https://perldoc.perl.org/5.36.0/perl5120delta), [overload](https://perldoc.perl.org/5.36.0/overload). The new hook is `qr`, not overloading generally. |
+| Nondestructive transliteration | 5.14 | [5.14 delta](https://perldoc.perl.org/5.36.0/perl5140delta), [perlop](https://perldoc.perl.org/5.36.0/perlop). `tr///r` returns a copy; distinct from regex substitution. |
+| Octal character escapes | 5.14 | [5.14 delta](https://perldoc.perl.org/5.36.0/perl5140delta), [perlop](https://perldoc.perl.org/5.36.0/perlop). `\o{...}` is separate from numeric `0o` literals. |
+| Interpreter phase inspection | 5.14 | [5.14 delta](https://perldoc.perl.org/5.36.0/perl5140delta), [perlvar](https://perldoc.perl.org/5.36.0/perlvar). `${^GLOBAL_PHASE}` reports a phase, not the name of a special block. |
+| Automatic loading for filehandle methods | 5.14 | [5.14 delta](https://perldoc.perl.org/5.36.0/perl5140delta), [perlfunc](https://perldoc.perl.org/5.36.0/perlfunc). The addition is on-demand `IO::File` loading; methods are older. |
+| Persistent substring references | 5.16 | [5.16 delta](https://perldoc.perl.org/5.36.0/perl5160delta), [substr](https://perldoc.perl.org/5.36.0/functions/substr). Negative offsets track the current string end after its length changes. |
+| References to core functions | 5.16 | [5.16 delta](https://perldoc.perl.org/5.36.0/perl5160delta), [CORE](https://perldoc.perl.org/5.36.0/CORE). Only supported builtins can be called through references. |
+| Computed loop control labels | 5.18 | [5.18 delta](https://perldoc.perl.org/5.36.0/perl5180delta), [perlsyn](https://perldoc.perl.org/5.36.0/perlsyn). Bounded loops and an existing target label. |
+| Prototype attributes | 5.20 | [5.20 delta](https://perldoc.perl.org/5.36.0/perl5200delta), [perlsub](https://perldoc.perl.org/5.36.0/perlsub). Call parsing, not signatures or runtime type checking. |
+| Unicode sentence boundaries | 5.22 | [5.22 delta](https://perldoc.perl.org/5.36.0/perl5220delta), [perlrebackslash](https://perldoc.perl.org/5.36.0/perlrebackslash). `\b{sb}` can misread abbreviations and preserve trailing spaces. |
+| List repetition in assignment targets | 5.22 | [5.22 delta](https://perldoc.perl.org/5.36.0/perl5220delta), [perlop](https://perldoc.perl.org/5.36.0/perlop). Repeat discard slots to extract a later field. |
+| Positional format precision | 5.24 | [5.24 delta](https://perldoc.perl.org/5.36.0/perl5240delta), [sprintf](https://perldoc.perl.org/5.36.0/functions/sprintf). Quote dollar signs literally; only positional precision is new here. |
+| Readable regex assertion names | 5.28; stable 5.32 | [5.28 delta](https://perldoc.perl.org/5.36.0/perl5280delta), [5.32 delta](https://perldoc.perl.org/5.36.0/perl5320delta), [perlre](https://perldoc.perl.org/5.36.0/perlre). Alphabetic aliases retain the underlying zero-width assertion semantics. |
+| Unicode Script Extensions | 5.16 | [5.16 delta](https://perldoc.perl.org/5.36.0/perl5160delta), [Scripts](https://perldoc.perl.org/5.36.0/perlunicode#Scripts). Use explicit `sc` and `scx`; shorthand script properties changed in 5.26. |
+| Interpolated Unicode character names | 5.32 | [5.32 delta](https://perldoc.perl.org/5.36.0/perl5320delta), [perlunicode](https://perldoc.perl.org/5.36.0/perlunicode). Plain `\p{Name=...}` supports interpolation; wildcard subpatterns are still experimental. |
+| Strict and warnings in a version declaration | 5.36 | [5.36 delta](https://perldoc.perl.org/5.36.0/perl5360delta), [feature](https://perldoc.perl.org/5.36.0/feature). Implicit strict dates to 5.12; implicit warnings is a 5.36 addition. |
+
+The review deliberately leaves out `given`/`when`, smartmatch, lexical `$_`
+and container autodereferencing: old release notes describe features that were
+later deprecated or removed. The new double-diamond operator and stacked
+filetests are possible future subjects, but need a suitable filesystem example
+under the current self-contained article constraints. The bare `\N` regex
+escape is also held back: `perlexperiment` says its exact acceptance release
+is unclear, whereas the active metadata requires a specific stability milestone.
+
 ## Ideas held for later review
 
 These are useful future subjects but are not active stable topics. Current
@@ -93,6 +139,14 @@ Run the offline tests and real container checks for both supported runtimes.
 Topic exhaustion still fails explicitly instead of allowing invented subjects.
 
 ## Validation
+
+The December replenishment passed `PERL_TIPS_CONTAINER_TEST=1 prove -Ilib t`
+locally: 198 tests across four files, including 23 new exact-output catalogue
+examples on Perl 5.36 and the existing isolation and syntax checks on both
+Perl 5.36 and 5.44. New examples live in `t/catalogue-examples.t` and run through
+the same restricted container runner as generated articles. Existing catalogue
+entries and publication history were also checked to be unchanged; the next
+topic remains lexical subroutines. These checks make no model API requests.
 
 The [validation run](https://github.com/davorg/perl-tips/actions/runs/39116410630)
 passed the 103-test offline suite and all 41 sandbox tests with both real Docker

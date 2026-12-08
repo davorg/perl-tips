@@ -111,11 +111,13 @@ and time limits. Even `perl -c` can execute `BEGIN` and `use` blocks, so generat
 code is never compiled on the host. A runner self-check precedes the first API
 request. Missing Docker access or a missing image prevents generation.
 
-The catalogue has 65 topics, expanded from the Perl 5.10–5.44 release notes.
-Seven are covered by the launch posts, leaving 58. `topics.json` is the queue;
-`covered-features.json` is publication history. The next topic is stable
-try/catch, with newer and older subjects following. Generation deliberately stops
-when all topics are covered.
+The catalogue has 88 topics, drawn from the Perl 5.10–5.44 release notes.
+The December 2026 review added 23 missed subjects from older releases, including
+`autodie`, `parent`, substring references, filehandle methods and regex controls.
+As of 8 December, 58 topics are covered and 30 remain, enough for daily tips
+through 7 January 2027. `topics.json` is the queue;
+`covered-features.json` is publication history. New topics are appended after
+the existing queue. Generation deliberately stops when all topics are covered.
 
 Each topic records `introduced`, `stable_since`, `perl_version`, `status`,
 aliases, factual notes, and versioned reference and perldelta URLs. Only stable
@@ -147,6 +149,7 @@ Run the checks without API requests:
 perl -c bin/generate_post
 prove -Ilib t
 PERL_TIPS_CONTAINER_TEST=1 prove -Ilib t/sandbox.t
+PERL_TIPS_CONTAINER_TEST=1 prove -Ilib t/catalogue-examples.t
 bundle check
 ```
 
@@ -155,6 +158,10 @@ exercise rejection, repair, output comparison, API errors, aliases, state
 handling, locks, and sandbox failure handling. The opt-in container tests run
 real Perl 5.36 and 5.44 programs, including broken examples, filesystem-isolation
 checks, and newer stable syntax. They require Docker access and both prepared images.
+
+`t/catalogue-examples.t` runs a small independently written example for each
+December catalogue addition in the selected restricted Perl container. It checks
+the reviewed behaviour and exact output without making model API requests.
 
 `t/posts.t` also checks the current articles' prose for unprotected inline Perl
 syntax, covering manual edits as well as generated drafts. Fenced examples and
