@@ -57,4 +57,4 @@ Example tested with Perl 5.36.
 
 ## More details
 
-[postfix dereferencing in strings in the Perl documentation](https://perldoc.perl.org/5.36.0/feature#The-'postderef'-and-'postderef_qq'-features).
+[postfix dereferencing in strings in the Perl documentation](https://perldoc.perl.org/5.36.0/feature#The-%27postderef%27-and-%27postderef_qq%27-features).

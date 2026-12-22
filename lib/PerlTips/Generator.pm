@@ -5,6 +5,7 @@ use Fcntl qw(:flock :DEFAULT);
 use JSON::PP qw(decode_json encode_json);
 use JSON::Validator;
 use Path::Tiny;
+use URI::Escape qw(uri_escape_utf8);
 use version;
 
 my $json = JSON::PP->new->canonical;
@@ -168,11 +169,27 @@ sub _check_draft ($self, $draft, $topic) {
         unless defined($output) && $output eq $draft->{expected_stdout};
 }
 
+sub _markdown_url ($url) {
+    die "URLs must use percent-encoding, not Markdown backslash escapes\n"
+        if $url =~ /\\/;
+    # Preserve path/query separators and existing escapes. Fragments need only
+    # unreserved characters: punctuation there identifies a section, not URL
+    # structure, and can otherwise become Markdown table or link syntax.
+    my ($base, $fragment) = split /#/, $url, 2;
+    my $encoded = uri_escape_utf8($base, q{^A-Za-z0-9\-._~:/?@!$&+,;=%});
+    $encoded .= '#' . uri_escape_utf8($fragment, q{^A-Za-z0-9\-._~%})
+        if defined $fragment;
+    $encoded =~ s/%(?![0-9A-Fa-f]{2})/%25/g;
+    return $encoded;
+}
+
 sub _render ($topic, $date, $draft) {
     # JSON quoted strings are also valid YAML scalars.
     my $description = "Learn about $topic->{title} in Perl. $topic->{notes}";
     $description =~ s/\s+/ /g;
     $description = substr($description, 0, 157) . '...' if length($description) > 160;
+    my $reference_url = _markdown_url($topic->{reference_url});
+    my $release_notes_url = _markdown_url($topic->{release_notes_url});
     return join "\n", '---', 'title: ' . $json->encode($draft->{title}),
         'feature: ' . $json->encode($topic->{id}),
         'feature_name: ' . $json->encode($topic->{title}),
@@ -184,8 +201,8 @@ sub _render ($topic, $date, $draft) {
         '```text', $draft->{expected_stdout}, '```', '', $draft->{explanation}, '',
         "Example tested with Perl $topic->{perl_version}.", '',
         '## More details', '',
-        "[$topic->{title} in the Perl documentation]($topic->{reference_url}).", '',
-        "[Read the perldelta behind this tip]($topic->{release_notes_url}).", '';
+        "[$topic->{title} in the Perl documentation]($reference_url).", '',
+        "[Read the perldelta behind this tip]($release_notes_url).", '';
 }
 
 sub generate ($self, $date = undef) {

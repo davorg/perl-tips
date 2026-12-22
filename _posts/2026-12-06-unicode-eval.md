@@ -51,6 +51,6 @@ Example tested with Perl 5.36.
 
 ## More details
 
-[unicode_eval in the Perl documentation](https://perldoc.perl.org/5.36.0/feature#The-'unicode_eval'-and-'evalbytes'-features).
+[unicode_eval in the Perl documentation](https://perldoc.perl.org/5.36.0/feature#The-%27unicode_eval%27-and-%27evalbytes%27-features).
 
 [Read the perldelta behind this tip](https://perldoc.perl.org/5.36.0/perl5160delta).

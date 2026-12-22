@@ -61,6 +61,6 @@ Example tested with Perl 5.36.
 
 ## More details
 
-[extended regular expressions with /xx in the Perl documentation](https://perldoc.perl.org/5.36.0/perlre#/x-and-/xx).
+[extended regular expressions with /xx in the Perl documentation](https://perldoc.perl.org/5.36.0/perlre#%2Fx-and-%2Fxx).
 
 [Read the perldelta behind this tip](https://perldoc.perl.org/5.36.0/perl5260delta).

@@ -89,6 +89,38 @@ subtest 'valid generation, exact rendered example and trusted link' => sub {
     is($calls[1]{response_format}{json_schema}{name}, 'perl_tip_review', 'separate review schema');
 };
 
+subtest 'documentation URLs are safe for Markdown without changing their targets' => sub {
+    my @cases = (
+        ['https://perldoc.perl.org/5.36.0/perlre#(?|pattern)',
+         'https://perldoc.perl.org/5.36.0/perlre#%28%3F%7Cpattern%29', 'branch-reset fragment'],
+        ['https://perldoc.perl.org/5.36.0/feature#The-\'state\'-feature',
+         'https://perldoc.perl.org/5.36.0/feature#The-%27state%27-feature', 'quoted fragment'],
+        ['https://example.com/a[b]<>"?first=one&next=two#café name',
+         'https://example.com/a%5Bb%5D%3C%3E%22?first=one&next=two#caf%C3%A9%20name',
+         'Unicode and Markdown punctuation with URL separators preserved'],
+        ['https://example.com/100%#already%7Cencoded',
+         'https://example.com/100%25#already%7Cencoded', 'literal percent and existing escape'],
+        ['https://example.com/?first=one&next=two#section/path?x=y#more',
+         'https://example.com/?first=one&next=two#section%2Fpath%3Fx%3Dy%23more',
+         'query structure and punctuation within the fragment'],
+    );
+    for my $case (@cases) {
+        my ($url, $expected, $name) = @$case;
+        is(PerlTips::Generator::_markdown_url($url), $expected, $name);
+        is(PerlTips::Generator::_markdown_url($expected), $expected, "$name stays encoded once");
+    }
+    fails(sub { PerlTips::Generator::_markdown_url('https://example.com/#(?\|pattern)') },
+        qr/percent-encoding.*backslash/, 'Markdown escapes cannot silently change a URL');
+
+    my $topic = {
+        id => 'example', title => 'example', notes => 'An example.', perl_version => '5.36',
+        reference_url => $cases[0][0], release_notes_url => $cases[1][0],
+    };
+    my $text = PerlTips::Generator::_render($topic, $date, draft());
+    like($text, qr/\]\(\Q$cases[0][1]\E\)\./, 'render encodes the documentation link');
+    like($text, qr/\]\(\Q$cases[1][1]\E\)\./, 'render encodes the perldelta link');
+};
+
 subtest 'incorrect output is repaired using feedback, before writing' => sub {
     my $root = fixture;
     my $wrong = draft(); $wrong->{expected_stdout} = "wrong\n";

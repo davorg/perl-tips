@@ -16,12 +16,21 @@ for my $post (@posts) {
         my ($body) = $text =~ /\A---\r?\n.*?^---\r?\n(.*)\z/ms;
         ok(defined($body), 'article body follows front matter');
         return unless defined $body;
-        # The app supplies documentation links after this heading. Their URLs
-        # and link labels are not the generated introduction/explanation.
-        ($body) = split /^## More details\s*$/m, $body, 2;
+        # Link URLs need percent-encoding rather than prose/code-span rules.
+        my $details;
+        ($body, $details) = split /^## More details\s*$/m, $body, 2;
         $body =~ s/^```(?:perl|text)\s*\n.*?^```[ \t]*$//msg;
         my $ok = eval { PerlTips::Generator::_check_prose_format($body, 'Post prose'); 1 };
         ok($ok, 'inline Perl syntax is protected from Markdown') or diag $@;
+        ok(defined($details) && $details =~ /\S/, 'documentation links are present');
+        for my $line (grep /\S/, split /\r?\n/, $details // '') {
+            my ($url) = $line =~ /^\[[^\]\r\n]+\]\((https?:\/\/[^\r\n]+)\)\.$/;
+            ok(defined($url), 'documentation link has intact Markdown syntax');
+            next unless defined $url;
+            my $encoded = eval { PerlTips::Generator::_markdown_url($url) };
+            is($@, '', 'URL does not contain Markdown backslash escapes');
+            is($url, $encoded, 'URL uses percent-encoding for Markdown-sensitive characters');
+        }
     };
 }
 

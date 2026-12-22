@@ -98,6 +98,13 @@ today's UTC date. Generation follows these steps:
    An abrupt process/machine crash between the two file writes still requires
    manual reconciliation.
 
+Documentation and perldelta link destinations are percent-encoded when rendered.
+Encode Markdown-sensitive punctuation in URLs (`|` as `%7C`, for example), rather
+than adding Markdown backslash escapes, which can change the destination.
+Existing `%HH` escapes are preserved so links are not double-encoded, and
+path/query structure stays intact. Use the same approach for manually edited
+post links.
+
 Both writing and review use the existing `gpt-6.1-sol` model with low reasoning
 effort. There is no model-based topic-selection request. The implementation
 uses strict JSON schemas and also validates returned data locally, following
@@ -165,8 +172,8 @@ the reviewed behaviour and exact output without making model API requests.
 
 `t/posts.t` also checks the current articles' prose for unprotected inline Perl
 syntax, covering manual edits as well as generated drafts. Fenced examples and
-expected output are left literal, and the app-supplied documentation links are
-outside this prose check.
+expected output are left literal. Documentation links are checked separately for
+intact link syntax and correctly encoded URLs, including manual edits.
 
 Configure `OPENAI_API_KEY` in the environment, then generate an article:
 

@@ -75,6 +75,6 @@ Example tested with Perl 5.36.
 
 ## More details
 
-[__SUB__ in the Perl documentation](https://perldoc.perl.org/5.36.0/feature#The-'current_sub'-feature).
+[__SUB__ in the Perl documentation](https://perldoc.perl.org/5.36.0/feature#The-%27current_sub%27-feature).
 
 [Read the perldelta behind this tip](https://perldoc.perl.org/5.36.0/perl5160delta).

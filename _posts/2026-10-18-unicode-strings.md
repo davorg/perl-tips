@@ -57,4 +57,4 @@ Example tested with Perl 5.36.
 
 ## More details
 
-[unicode_strings in the Perl documentation](https://perldoc.perl.org/5.36.0/feature#The-'unicode_strings'-feature).
+[unicode_strings in the Perl documentation](https://perldoc.perl.org/5.36.0/feature#The-%27unicode_strings%27-feature).

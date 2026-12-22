@@ -60,6 +60,6 @@ Example tested with Perl 5.36.
 
 ## More details
 
-[nondestructive substitution in the Perl documentation](https://perldoc.perl.org/5.36.0/perlop#s/PATTERN/REPLACEMENT/msixpodualngcer).
+[nondestructive substitution in the Perl documentation](https://perldoc.perl.org/5.36.0/perlop#s%2FPATTERN%2FREPLACEMENT%2Fmsixpodualngcer).
 
 [Read the perldelta behind this tip](https://perldoc.perl.org/5.36.0/perl5140delta).
