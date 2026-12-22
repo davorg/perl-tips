@@ -66,6 +66,6 @@ Example tested with Perl 5.36.
 
 ## More details
 
-[branch reset capture groups in the Perl documentation](https://perldoc.perl.org/5.36.0/perlre#\(?|pattern\)).
+[branch reset capture groups in the Perl documentation](https://perldoc.perl.org/5.36.0/perlre#(?\|pattern)).
 
 [Read the perldelta behind this tip](https://perldoc.perl.org/5.36.0/perl5100delta).
