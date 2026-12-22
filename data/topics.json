@@ -830,7 +830,7 @@
     "stable_since": "5.10",
     "perl_version": "5.36",
     "status": "stable",
-    "reference_url": "https://perldoc.perl.org/5.36.0/perlre#(?|pattern)",
+    "reference_url": "https://perldoc.perl.org/5.36.0/perlre#%28%3F%7Cpattern%29",
     "release_notes_url": "https://perldoc.perl.org/5.36.0/perl5100delta",
     "notes": "(?|...) restarts capture numbering in each alternative, so alternative input formats can expose their fields through the same numbered captures. Use alternatives with the same number of captures and inspect them only after a successful match. Avoid mixing named captures into the example; this is distinct from naming captures."
   },
