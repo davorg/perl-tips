@@ -74,7 +74,7 @@ sub _topic ($self, $covered) {
             if $introduced < version->parse('v5.10.0')
                 || $introduced > $stable || $stable > version->parse("v$perl_version");
         die "Topic must link to documentation for its test version\n"
-            unless $topic->{reference_url} =~ m{\Ahttps://perldoc\.perl\.org/\Q$perl_version\E\.0/[a-z0-9]+(?:::[a-z0-9]+)*(?:\#[^\s]+)?\z};
+            unless $topic->{reference_url} =~ m{\Ahttps://perldoc\.perl\.org/\Q$perl_version\E\.0/[A-Za-z0-9_]+(?:::[A-Za-z0-9_]+)*(?:\#[^\s]+)?\z};
         die "Topic must link to a reviewed perldelta for its test version\n"
             unless $topic->{release_notes_url} =~ m{\Ahttps://perldoc\.perl\.org/\Q$perl_version\E\.0/perl5[0-9]+delta(?:\#[^\s]+)?\z};
         for my $name ($topic->{id}, $topic->{title}, @{$topic->{aliases}}) {
@@ -232,6 +232,9 @@ later are in scope; do not invent features or claim experimental features are
 stable. Use the supplied introduction version accurately; this is not a claim
 that it was stable in that release. The stable_since field gives the first stable
 release; do not confuse it with introduced or the perl_version used for testing.
+For core-library topics, introduction can mean the first production Perl release
+bundling that capability, not its earlier CPAN debut; preserve that distinction
+where the reviewed notes specify it.
 Do not invent documentation or version facts. Never use experimental features,
 even when a recent perldelta describes them.
 

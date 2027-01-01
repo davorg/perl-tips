@@ -408,6 +408,8 @@ for my $case (
     ['invalid version', 'introduced', '5.x', qr/Invalid topic title or version/],
     ['wrong reference runtime', 'reference_url', 'https://perldoc.perl.org/5.44.0/feature', qr/documentation for its test version/],
     ['untrusted reference', 'reference_url', 'https://example.com/feature', qr/documentation for its test version/],
+    ['reference path traversal', 'reference_url', 'https://perldoc.perl.org/5.36.0/../JSON::PP', qr/documentation for its test version/],
+    ['module path separators', 'reference_url', 'https://perldoc.perl.org/5.36.0/JSON/PP', qr/documentation for its test version/],
     ['wrong perldelta runtime', 'release_notes_url', 'https://perldoc.perl.org/5.44.0/perl5100delta', qr/reviewed perldelta/],
     ['missing perldelta', 'release_notes_url', '', qr/lacks release_notes_url/],
 ) {

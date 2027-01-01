@@ -56,7 +56,7 @@ The list assignment immediately copies all three values into ordinary lexical va
 
 Concatenation with `.` joins the saved prefix, the replacement marker, and the saved suffix. Spaces and punctuation outside the identifier remain intact, without adding capture groups merely to recover surrounding text. The successful-match branch also ensures the program does not process match context when no ticket was found.
 
-The `/p` modifier is shown for compatibility with the feature's original behavior. From Perl 5.20 onward, `/p` is ignored because these variables are available regardless. It does not speed up matching on Perl 5.36. Modern Perl also no longer imposes the former global copying penalty associated with `$&`, `` $` `` and `$'`.
+The `/p` modifier requests access to `${^PREMATCH}`, `${^MATCH}` and `${^POSTMATCH}` after the match. Keep it explicit when using these variables. Modern Perl also no longer imposes the former global copying penalty associated with `$&`, `` $` `` and `$'`.
 
 This program handles only the first ticket in each message. It deliberately recognizes the stated ticket format rather than attempting general identifier detection.
 

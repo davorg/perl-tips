@@ -2,9 +2,9 @@
 
 Reviewed on 2026-10-18, then replenished on 2026-12-08 and 2027-01-01 against
 the official Perl release notes and versioned documentation. `data/topics.json`
-is the active queue, not publication history. The catalogue has 89 topics;
-as of 1 January, 82 are covered and seven remain. Keep the existing IDs when
-changing the ordering or improving the notes.
+is the active queue, not publication history. The catalogue has 113 topics;
+as of 1 January, 82 are covered and 31 remain, enough through 1 February.
+Keep the existing IDs when changing the ordering or improving the notes.
 
 ## Runtime and release metadata
 
@@ -17,7 +17,12 @@ equivalents from modules such as Scalar::Util or POSIX. For `autodie` and
 `parent`, introduction means inclusion in the Perl core distribution in 5.10.1;
 both modules were available from CPAN earlier. Other topics about improvements
 to existing facilities identify the specific new behaviour, not the age of the
-whole facility.
+whole facility. The January core-library additions use the first production Perl
+release bundling the named API as their introduction/stability milestone, not
+the earlier CPAN release. This includes new functions in existing modules:
+`List::Util` itself is older than its `uniqstr`, `reductions`, `zip` and `mesh`
+functions. Module versions were checked with `Module::CoreList` and the
+versioned reference documentation as well as the perldeltas.
 
 Existing topics and older additions use the `perl:5.36` example runner. Newer
 additions use `perl:5.44`. The generator itself still runs on Perl 5.36+. A
@@ -77,7 +82,7 @@ publication history. Every addition uses the existing 5.36 example runner.
 | Branch reset capture groups | 5.10 | The [regex reference](https://perldoc.perl.org/5.36.0/perlre#%28%3F%7Cpattern%29) explicitly dates this feature; the [5.10 delta](https://perldoc.perl.org/5.36.0/perl5100delta) surveys the broader regex changes without naming it separately. |
 | Lexically disabling overloading | 5.10.1 | [5.10.1 delta](https://perldoc.perl.org/5.36.0/perl5101delta), [overloading](https://perldoc.perl.org/5.36.0/overloading). Compare results without printing reference addresses. |
 | Skipping regions in regex searches | 5.10; stable 5.20 | [5.10 delta](https://perldoc.perl.org/5.36.0/perl5100delta), [accepted features](https://perldoc.perl.org/5.36.0/perlexperiment), [verbs](https://perldoc.perl.org/5.36.0/perlre#Special-Backtracking-Control-Verbs). `(*SKIP)(*FAIL)` can exclude simple quoted spans; not a general parser. |
-| Preserved match context | 5.10 | [5.10 delta](https://perldoc.perl.org/5.36.0/perl5100delta), [perlvar](https://perldoc.perl.org/5.36.0/perlvar). `/p` is ignored from 5.20; do not repeat obsolete global copying-penalty claims. |
+| Preserved match context | 5.10 | [5.10 delta](https://perldoc.perl.org/5.36.0/perl5100delta), [perlvar](https://perldoc.perl.org/5.36.0/perlvar). Use `/p` explicitly for these variables. The [5.38 documentation correction](https://perldoc.perl.org/5.44.0/perl5380delta) supersedes older claims that it was ignored from 5.20; the old global copying-penalty advice is also obsolete. |
 | Role checks with `DOES` | 5.10 | [5.10 delta](https://perldoc.perl.org/5.36.0/perl5100delta), [perlobj](https://perldoc.perl.org/5.36.0/perlobj). A role convention that a class may override, rather than automatic interface checking. |
 | Regex conversion for objects | 5.12 | [5.12 delta](https://perldoc.perl.org/5.36.0/perl5120delta), [overload](https://perldoc.perl.org/5.36.0/overload). The new hook is `qr`, not overloading generally. |
 | Nondestructive transliteration | 5.14 | [5.14 delta](https://perldoc.perl.org/5.36.0/perl5140delta), [perlop](https://perldoc.perl.org/5.36.0/perlop). `tr///r` returns a copy; distinct from regex substitution. |
@@ -98,8 +103,8 @@ publication history. Every addition uses the existing 5.36 example runner.
 
 The review deliberately leaves out `given`/`when`, smartmatch, lexical `$_`
 and container autodereferencing: old release notes describe features that were
-later deprecated or removed. Stacked filetests remain a possible future subject,
-pending review and a suitable self-contained filesystem example. The bare `\N` regex
+later deprecated or removed. Stacked filetests were promoted from the backlog
+in the January replenishment below. The bare `\N` regex
 escape is also held back: `perlexperiment` says its exact acceptance release
 is unclear, whereas the active metadata requires a specific stability milestone.
 
@@ -126,6 +131,78 @@ four files, including the new literal-filename example on Perl 5.36 and the
 existing container checks on Perl 5.36 and 5.44. The previous catalogue entries,
 their order and publication history were checked to be unchanged. No article
 was generated and no model API requests were made.
+
+## January 2027 replenishment
+
+A further 24 stable topics were appended on 1 January after the existing
+seven queued subjects. The first addition is stacked filetests; the final one
+is `List::Util` numeric products. Together they extend the queue through
+1 February without changing the previous order or publication history.
+
+Most additions are missed core-library capabilities. CPAN debut and core
+inclusion are different milestones; each entry explains which Perl release first
+bundled the relevant API. For example, `List::Util` 1.33 added its quantifier
+functions and Perl 5.20 bundled 1.38; `reductions` arrived in 1.54 and Perl 5.32
+bundled 1.55; `zip` and `mesh` arrived in 1.56 and Perl 5.36 bundled 1.62.
+The existing stable-only policy continues to apply to these module functions.
+
+| Topic | First production Perl availability | References |
+| --- | --- | --- |
+| stacked filetest operators | 5.10 | [Reference](https://perldoc.perl.org/5.36.0/perlfunc), [perldelta](https://perldoc.perl.org/5.36.0/perl5100delta) |
+| reference-keyed field hashes | 5.10 | [Reference](https://perldoc.perl.org/5.36.0/Hash::Util::FieldHash), [perldelta](https://perldoc.perl.org/5.36.0/perl5100delta) |
+| date parsing and arithmetic with Time::Piece | 5.10 | [Reference](https://perldoc.perl.org/5.36.0/Time::Piece), [perldelta](https://perldoc.perl.org/5.36.0/perl5100delta) |
+| JSON encoding with the core JSON::PP module | 5.14 | [Reference](https://perldoc.perl.org/5.36.0/JSON::PP), [perldelta](https://perldoc.perl.org/5.36.0/perl5140delta) |
+| reading CPAN distribution metadata | 5.14 | [Reference](https://perldoc.perl.org/5.36.0/CPAN::Meta), [perldelta](https://perldoc.perl.org/5.36.0/perl5140delta) |
+| checking module version requirement ranges | 5.16 | [Reference](https://perldoc.perl.org/5.36.0/CPAN::Meta::Requirements), [perldelta](https://perldoc.perl.org/5.36.0/perl5160delta) |
+| Perl version comparisons with version objects | 5.10 | [Reference](https://perldoc.perl.org/5.36.0/version), [perldelta](https://perldoc.perl.org/5.36.0/perl5100delta) |
+| cooperative method dispatch with next::method | 5.10 | [Reference](https://perldoc.perl.org/5.36.0/mro), [perldelta](https://perldoc.perl.org/5.36.0/perl5100delta) |
+| compiled regex inspection with re utilities | 5.10 | [Reference](https://perldoc.perl.org/5.36.0/re), [perldelta](https://perldoc.perl.org/5.36.0/perl5100delta) |
+| list predicates with List::Util any and all | 5.20 | [Reference](https://perldoc.perl.org/5.36.0/List::Util), [perldelta](https://perldoc.perl.org/5.36.0/perl5200delta) |
+| filtering and transforming key/value lists | 5.20 | [Reference](https://perldoc.perl.org/5.36.0/List::Util), [perldelta](https://perldoc.perl.org/5.36.0/perl5200delta) |
+| deduplicating strings without losing input order | 5.26 | [Reference](https://perldoc.perl.org/5.36.0/List::Util), [perldelta](https://perldoc.perl.org/5.36.0/perl5260delta) |
+| running totals with List::Util reductions | 5.32 | [Reference](https://perldoc.perl.org/5.36.0/List::Util), [perldelta](https://perldoc.perl.org/5.36.0/perl5320delta) |
+| combining parallel arrays with zip and mesh | 5.36 | [Reference](https://perldoc.perl.org/5.36.0/List::Util), [perldelta](https://perldoc.perl.org/5.36.0/perl5360delta) |
+| creating and removing directory trees | 5.10.1 | [Reference](https://perldoc.perl.org/5.36.0/File::Path), [perldelta](https://perldoc.perl.org/5.36.0/perl5101delta) |
+| changing file permissions through an open handle | 5.10 | [Reference](https://perldoc.perl.org/5.36.0/perlfunc), [perldelta](https://perldoc.perl.org/5.36.0/perl5100delta) |
+| Unicode numeric conversion with Unicode::UCD num | 5.14 | [Reference](https://perldoc.perl.org/5.36.0/Unicode::UCD), [perldelta](https://perldoc.perl.org/5.36.0/perl5140delta) |
+| modules without a final true expression | 5.38 | [Reference](https://perldoc.perl.org/5.44.0/feature), [perldelta](https://perldoc.perl.org/5.44.0/perl5380delta) |
+| reusing the last successful regex pattern explicitly | 5.38 | [Reference](https://perldoc.perl.org/5.44.0/perlvar), [perldelta](https://perldoc.perl.org/5.44.0/perl5380delta) |
+| language-specific sorting with Unicode::Collate::Locale | 5.14 | [Reference](https://perldoc.perl.org/5.36.0/Unicode::Collate::Locale), [perldelta](https://perldoc.perl.org/5.36.0/perl5140delta) |
+| inspecting package versions with Module::Metadata | 5.14 | [Reference](https://perldoc.perl.org/5.36.0/Module::Metadata), [perldelta](https://perldoc.perl.org/5.36.0/perl5140delta) |
+| classifying operating-system names with Perl::OSType | 5.14 | [Reference](https://perldoc.perl.org/5.36.0/Perl::OSType), [perldelta](https://perldoc.perl.org/5.36.0/perl5140delta) |
+| compressing scalar data with the core gzip modules | 5.10 | [Reference](https://perldoc.perl.org/5.36.0/IO::Compress::Gzip), [perldelta](https://perldoc.perl.org/5.36.0/perl5100delta) |
+| numeric products with List::Util | 5.20 | [Reference](https://perldoc.perl.org/5.36.0/List::Util), [perldelta](https://perldoc.perl.org/5.36.0/perl5200delta) |
+
+The examples cover ordered deduplication, running totals, parallel arrays,
+stable imported `List::Util::any`/`all` (distinct from the experimental native
+keywords), field-hash cleanup, fixed date arithmetic, JSON encoding, version
+ranges, cooperative method calls, collation and in-memory gzip. Filesystem
+examples create and operate only on their own fixtures under a private
+`File::Temp` directory. `module_true` is enabled inside the fixture module,
+not merely in its caller. `Module::Metadata` is demonstrated on trusted source:
+its version extraction can evaluate code, so it is not advertised as a safe
+parser for arbitrary untrusted modules.
+
+New examples use Perl 5.36 except `module_true` and
+`${^LAST_SUCCESSFUL_PATTERN}`, which use the existing Perl 5.44 runner for
+features introduced in 5.38. Reference URL validation now accepts ordinary
+mixed-case module identifiers and underscores, retaining the fixed perldoc host,
+version prefix and ban on arbitrary path segments. Existing percent-encoding
+rules apply to the new links too.
+
+The release-note review also exposed an incorrect statement in the older
+match-context notes and 21 December post. They now explicitly use `/p` and no
+longer repeat the superseded claim that it has been ignored since Perl 5.20;
+Perl 5.38's release notes document that documentation correction. The existing
+example already used `/p`, so its executable code and output were preserved.
+
+Validation passed `PERL_TIPS_CONTAINER_TEST=1 prove -Ilib t`: 250 tests across
+four files, including all 48 catalogue examples in their selected isolated
+runtimes and the existing Perl 5.36/5.44 sandbox checks. All 27 distinct new
+documentation/release-note URLs were fetched successfully. The site build and
+Markdown checks passed, and publication history and existing queue order were
+verified unchanged. No model API requests were made and no new posts were
+generated.
 
 ## Ideas held for later review
 
