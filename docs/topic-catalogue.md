@@ -204,6 +204,40 @@ Markdown checks passed, and publication history and existing queue order were
 verified unchanged. No model API requests were made and no new posts were
 generated.
 
+## Suggested revisits for later review
+
+These are editorial suggestions recorded on 1 January 2027, not additions to
+the active queue. Revisit support has not been implemented. The aim is to reuse
+useful stable features with a different problem, application or edge case;
+changing names and input values alone would not make a useful follow-up.
+
+| Feature and existing example | Suggested new example or focus |
+| --- | --- |
+| [`state`: a persistent ticket counter](../_posts/2026-10-12-state.md) | Memoize a pure calculation. Show cache hits and misses, including a legitimate cached zero, rather than another counter. |
+| [Signatures: positional invoice arguments](../_posts/2026-10-15-signatures.md) | A small logger with a required category and a slurpy list of values. Show calls with zero, one and several trailing values. |
+| [Postfix dereferencing: reading nested queue data](../_posts/2026-10-16-postderef.md) | Update an API response through array/hash references and demonstrate which edits affect the original, as distinct from editing a copy. |
+| [`try`/`catch`: reject invalid entries in a batch](../_posts/2026-10-19-try-catch.md) | Catch structured exception objects, handle a known failure type and rethrow an unexpected one. Preserve the object rather than flattening every failure into a string. |
+| [Multi-variable loops: alternating stock names and quantities](../_posts/2026-10-20-multi-variable-for.md) | Process a flat list of coordinate triples, including explicit handling of an incomplete final group. |
+| [Weak references: observing an object's lifetime](../_posts/2026-10-29-builtin-weak-references.md) | Break a parent/child reference cycle with a weak parent link and demonstrate object cleanup without printing memory addresses. |
+| [`refaddr`: deduplicate shared references](../_posts/2026-10-30-builtin-reference-identity.md) | Use a visited set while walking a small cyclic object graph so shared nodes are processed once and traversal terminates. |
+| [Chained comparisons: range checks on fixed values](../_posts/2026-11-06-chained-comparisons.md) | Put a counted function call in the middle of a comparison chain. Demonstrate evaluation once and short-circuiting instead of another range-filter example. |
+| [Indented heredocs: an interpolated deployment notice](../_posts/2026-11-09-indented-heredocs.md) | Embed a literal SQL or configuration template containing dollar signs and backslashes, using a single-quoted indented heredoc. No database connection is needed. |
+| [Key/value hash slices: selecting configuration fields](../_posts/2026-11-11-key-value-hash-slices.md) | Take before/after snapshots of selected fields and generate a concise change log, ignoring unrelated fields. |
+| [Recursive patterns: validate a complete balanced expression](../_posts/2026-11-20-recursive-patterns.md) | Extract balanced parenthesized groups from surrounding prose, including nested groups, rather than validate the entire input. Keep inputs bounded. |
+| [`delete local`: hide and restore hash entries](../_posts/2026-11-28-delete-local.md) | Remove an option for a nested callback and show restoration after the callback throws. Distinguish absent keys from keys containing `undef`. |
+| [`fc`: caseless lookup while preserving spelling](../_posts/2026-12-05-fc.md) | Detect case-folding collisions before building a unique username index. Explain why retaining original spelling does not by itself prevent duplicate canonical keys. |
+| [`__SUB__`: anonymous recursion](../_posts/2026-12-08-current-sub.md) | An anonymous visitor that walks nested arrays and collects their leaf values without a globally named recursive helper. |
+| [Lexical subs: private receipt-formatting helpers](../_posts/2026-12-09-lexical-subs.md) | A factory returning a parser whose private helper captures its configuration. Demonstrate two independently configured instances. |
+| [Nondestructive substitution: normalize identifiers](../_posts/2026-12-12-nondestructive-substitution.md) | Produce public and internal views of a message from one untouched original, using different substitution pipelines. |
+| [Named captures: extract log fields](../_posts/2026-12-13-named-captures.md) | Use a named backreference to require a quoted value to close with the same delimiter it opened with. Define the treatment of escapes explicitly. |
+| [Regex skip/fail: leave simple quoted spans untouched](../_posts/2026-12-20-regex-skip-fail.md) | Extend the earlier example to recognize escaped quotes inside quoted spans before replacing words outside them. State the supported quoting rules. |
+
+Before turning a suggestion into a queue entry, compare it with every existing
+post on that feature and check a standalone example. Retain the original
+publication history and feature/version facts. A later implementation should
+identify the particular lesson separately from its underlying feature and give
+the writer and reviewer the earlier material to avoid accidental repetition.
+
 ## Ideas held for later review
 
 These are useful future subjects but are not active stable topics. Current
