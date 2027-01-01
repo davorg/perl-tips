@@ -268,8 +268,14 @@ The code must start with `use v__PERL_VERSION__;` on its own line. Keep strict a
 enabled. Use only Perl core modules and stable syntax available in Perl __PERL_VERSION__.
 Demonstrate the selected feature meaningfully, not just a label or hardcoded
 answer. Include all setup, imports and input data. No placeholders, network,
-external files, user input, shell commands, randomness, time dependence, or
-unordered hash output. It must terminate quickly, emit no warnings/errors, and
+pre-existing external files, user input, shell commands, random example data,
+time dependence, or unordered hash output. For filesystem topics explicitly
+authorized in the reviewed notes, you may create all input files with fixed
+contents inside File::Temp::tempdir(TMPDIR => 1, CLEANUP => 1). Read only those
+fixtures, check writes and closes, and never print generated temporary paths or
+depend on their random names. Populate any input filename list explicitly; do
+not fall back to STDIN. Other topics must not depend on files outside the program.
+It must terminate quickly, emit no warnings/errors, and
 print deterministic output that demonstrates the behavior described. For
 non-ASCII output explicitly encode STDOUT as UTF-8. If source contains non-ASCII
 characters, put `use utf8;` on its own earlier line, before the first line with
@@ -293,6 +299,11 @@ program; and that expected output demonstrates the behavior. Execution has
 already succeeded with exact matching stdout and no stderr. That does not prove
 the prose or choice of example is correct. Reject invented APIs, unsupported
 syntax, unrelated examples, misleading explanations and unjustified claims.
+For filesystem topics explicitly authorized in the reviewed notes, self-created
+fixtures inside File::Temp::tempdir(TMPDIR => 1, CLEANUP => 1) are permitted.
+All fixture contents must be fixed and created by the program; generated paths
+must not appear in output or affect results. Reject dependencies on pre-existing
+files, inherited command-line arguments or STDIN. Check writes and closes.
 Also check the title: it must describe a specific practical task or benefit for
 a reader who does not know the feature label. Reject a bare label, a generic
 "introduction to <feature>", clickbait, and claims the example does not support.

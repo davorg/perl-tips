@@ -1,10 +1,10 @@
 # Topic catalogue review
 
-Reviewed on 2026-10-18, then replenished on 2026-12-08 against the official Perl
-release notes and versioned documentation. `data/topics.json` is the active
-queue, not publication history. The catalogue has 88 topics; as of 8 December,
-58 are covered and 30 remain. Keep the existing IDs when changing the ordering
-or improving the notes.
+Reviewed on 2026-10-18, then replenished on 2026-12-08 and 2027-01-01 against
+the official Perl release notes and versioned documentation. `data/topics.json`
+is the active queue, not publication history. The catalogue has 89 topics;
+as of 1 January, 82 are covered and seven remain. Keep the existing IDs when
+changing the ordering or improving the notes.
 
 ## Runtime and release metadata
 
@@ -98,11 +98,34 @@ publication history. Every addition uses the existing 5.36 example runner.
 
 The review deliberately leaves out `given`/`when`, smartmatch, lexical `$_`
 and container autodereferencing: old release notes describe features that were
-later deprecated or removed. The new double-diamond operator and stacked
-filetests are possible future subjects, but need a suitable filesystem example
-under the current self-contained article constraints. The bare `\N` regex
+later deprecated or removed. Stacked filetests remain a possible future subject,
+pending review and a suitable self-contained filesystem example. The bare `\N` regex
 escape is also held back: `perlexperiment` says its exact acceptance release
 is unclear, whereas the active metadata requires a specific stability milestone.
+
+## January 2027 addition
+
+The double-diamond input operator (`<<>>`) was appended to the queue on
+1 January, after the six remaining topics. It was introduced as a stable
+feature in [Perl 5.22](https://perldoc.perl.org/5.36.0/perl5220delta#New-double-diamond-operator).
+The [I/O operator documentation](https://perldoc.perl.org/5.36.0/perlop#I%2FO-Operators)
+confirms that it opens `@ARGV` entries as literal filenames using three-argument
+`open`, including arguments that would be pipe commands with `<>`. An explicit
+`-` names a file; an initially empty `@ARGV` still defaults to standard input.
+
+The example in `t/catalogue-examples.t` creates two files with fixed contents
+inside `File::Temp::tempdir(TMPDIR => 1, CLEANUP => 1)`. One filename ends in
+`|`; `<<>>` reads its contents literally. It sets `local @ARGV` explicitly,
+checks fixture writes and closes, and prints no temporary paths. The writer
+and reviewer prompts now permit these self-created fixtures only for filesystem
+topics authorized in the reviewed notes. This resolves the earlier example
+constraint using the runner's existing writable `/tmp`.
+
+Validation passed `PERL_TIPS_CONTAINER_TEST=1 prove -Ilib t`: 224 tests across
+four files, including the new literal-filename example on Perl 5.36 and the
+existing container checks on Perl 5.36 and 5.44. The previous catalogue entries,
+their order and publication history were checked to be unchanged. No article
+was generated and no model API requests were made.
 
 ## Ideas held for later review
 

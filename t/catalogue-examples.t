@@ -152,6 +152,23 @@ CODE
 sub add ($left, $right) { return $left + $right }
 say add(2, 3);
 CODE
+    ['double-diamond', <<'CODE', "alpha\nbeta\n"],
+use File::Temp qw(tempdir);
+my $directory = tempdir(TMPDIR => 1, CLEANUP => 1);
+my @paths;
+for my $fixture (['first.txt', "alpha\n"], ['literal|', "beta\n"]) {
+    my ($name, $content) = @$fixture;
+    my $path = "$directory/$name";
+    open my $fh, '>', $path or die $!;
+    print {$fh} $content or die $!;
+    close $fh or die $!;
+    push @paths, $path;
+}
+{
+    local @ARGV = @paths;
+    while (my $line = <<>>) { print $line }
+}
+CODE
 );
 
 my $topics = decode_json(path("$FindBin::Bin/../data/topics.json")->slurp_raw);

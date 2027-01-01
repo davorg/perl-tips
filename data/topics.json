@@ -1075,5 +1075,20 @@
     "reference_url": "https://perldoc.perl.org/5.36.0/feature",
     "release_notes_url": "https://perldoc.perl.org/5.36.0/perl5360delta",
     "notes": "use v5.36 selects a version feature bundle and enables strict and warnings. Implicit strict began in 5.12; automatic warnings and the stable signatures/isa bundle are 5.36 changes. Demonstrate a small standalone program using a stable signature under that declaration. The declaration requires a sufficiently new interpreter; it does not install or upgrade Perl, and older version declarations do not all imply warnings."
+  },
+  {
+    "id": "double-diamond",
+    "title": "double-diamond input operator",
+    "aliases": [
+      "double diamond",
+      "double-diamond operator"
+    ],
+    "introduced": "5.22",
+    "stable_since": "5.22",
+    "perl_version": "5.36",
+    "status": "stable",
+    "reference_url": "https://perldoc.perl.org/5.36.0/perlop#I%2FO-Operators",
+    "release_notes_url": "https://perldoc.perl.org/5.36.0/perl5220delta#New-double-diamond-operator",
+    "notes": "The <<>> operator, stable since 5.22, reads successive files from @ARGV using three-argument open in read mode. Unlike <>, it treats pipe-looking arguments as literal filenames rather than commands. For this filesystem topic, create all fixtures with fixed contents inside File::Temp::tempdir(TMPDIR => 1, CLEANUP => 1), including a file whose name ends in a literal |. Populate local @ARGV explicitly with those paths, then read with while (my $line = <<>>) and print only the fixed contents. Do not print temporary paths or invoke <> to demonstrate the unsafe behaviour. An explicit '-' argument is a literal filename; an initially empty @ARGV still reads STDIN, so never leave it empty in the example. This changes opening semantics, not path authorization or file-content validation; avoid claiming it makes every input safe."
   }
 ]
